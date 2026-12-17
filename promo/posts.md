@@ -1,7 +1,8 @@
 # Промо-тексты Mobile Multi Browser
 
 Сайт: https://mobile-browser-site.mobile-browser-site.workers.dev
-Скачать (ZIP): https://mobile-browser-site.mobile-browser-site.workers.dev/#download
+GitHub: https://github.com/random-git-hub/mobile-multi-browser
+Скачать (ZIP): https://github.com/random-git-hub/mobile-multi-browser/releases/download/v1.0.0/MobileMultiBrowser-1.0.0-win-x64.zip
 
 ## Ключевые запросы
 
