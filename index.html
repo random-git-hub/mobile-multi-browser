@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мобильный мультибраузер</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button id="showTopbarFloating" class="floating-show" title="Показать верхнюю панель (Ctrl+Shift+B)">Показать панель</button>
+
+  <header class="topbar" id="topbar">
+    <div class="title-row">
+      <div class="title">
+        <strong>Мобильный мультибраузер</strong>
+        <span class="muted">Несколько мобильных веб-экранов в одном окне (каждая панель — отдельная сессия)</span>
+      </div>
+      <div class="title-actions">
+        <button id="hideTopbarBtn" class="btn">Скрыть панель</button>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <label class="field small">
+        <span>Кол-во экранов</span>
+        <input id="panelCount" type="number" min="1" max="99" value="10" />
+      </label>
+      <div class="field recommendation-field">
+        <span>Рекомендация</span>
+        <div id="panelRecommendation" class="recommendation-box">Считаем...</div>
+      </div>
+      <button id="applyRecommendedCount" class="btn">Рекоменд.</button>
+
+      <label class="field">
+        <span>Устройство</span>
+        <select id="devicePreset">
+          <option value="custom">Свой размер</option>
+          <option value="iphone-se">iPhone SE (375x667)</option>
+          <option value="iphone-12">iPhone 12/13 (390x844)</option>
+          <option value="iphone-14">iPhone 14 (390x844)</option>
+          <option value="iphone-15-pro">iPhone 15 Pro (393x852)</option>
+          <option value="iphone-14-pro-max">iPhone 14 Pro Max (430x932)</option>
+          <option value="iphone-15-pro-max">iPhone 15 Pro Max (430x932)</option>
+          <option value="pixel-6">Pixel 6 (412x915)</option>
+          <option value="pixel-7">Pixel 7 (412x915)</option>
+          <option value="pixel-8-pro">Pixel 8 Pro (412x915)</option>
+          <option value="galaxy-s20">Galaxy S20 (360x800)</option>
+          <option value="galaxy-s22">Galaxy S22 (360x780)</option>
+          <option value="galaxy-s23">Galaxy S23 (360x780)</option>
+          <option value="galaxy-a54">Galaxy A54 (412x915)</option>
+          <option value="xiaomi-13">Xiaomi 13 (393x873)</option>
+          <option value="redmi-note-12">Redmi Note 12 (393x873)</option>
+          <option value="poco-x5">POCO X5 Pro (393x873)</option>
+          <option value="huawei-p30">Huawei P30 (360x780)</option>
+          <option value="oneplus-11">OnePlus 11 (412x919)</option>
+          <option value="ipad-mini">iPad Mini (768x1024)</option>
+          <option value="ipad-air">iPad Air (820x1180)</option>
+        </select>
+      </label>
+
+      <label class="field small">
+        <span>Ширина</span>
+        <input id="panelWidth" type="number" min="280" max="1400" value="390" />
+      </label>
+
+      <label class="field small">
+        <span>Высота</span>
+        <input id="panelHeight" type="number" min="400" max="1400" value="844" />
+      </label>
+
+      <label class="field">
+        <span>Ориентация</span>
+        <select id="orientationSelect">
+          <option value="portrait">Портретная</option>
+          <option value="landscape">Альбомная</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Режим</span>
+        <select id="modeSelect">
+          <option value="mobile">Мобильный (размер + mobile UA)</option>
+          <option value="desktop">Десктоп UA (только размер)</option>
+        </select>
+      </label>
+
+      <div class="field sync-field">
+        <span>Синхр. управление</span>
+        <div class="checkline">
+          <input id="syncControl" type="checkbox" />
+          <label for="syncControl">Вкл. (навигация/скролл/клики/ввод)</label>
+        </div>
+      </div>
+
+      <div class="field sync-field">
+        <span>Синхр. текст</span>
+        <div class="checkline">
+          <input id="syncText" type="checkbox" />
+          <label for="syncText">Вкл. ввод текста и форм</label>
+        </div>
+      </div>
+
+      <label class="field small">
+        <span>Масштаб %</span>
+        <input id="uiScale" type="number" min="40" max="120" value="100" />
+      </label>
+
+      <div class="field sync-field">
+        <span>Вид телефона</span>
+        <div class="checkline">
+          <input id="phoneFrameToggle" type="checkbox" checked />
+          <label for="phoneFrameToggle">Показывать рамку телефона</label>
+        </div>
+      </div>
+
+      <div class="field sync-field">
+        <span>Профили устройств</span>
+        <div class="checkline">
+          <input id="perPanelDevice" type="checkbox" checked />
+          <label for="perPanelDevice">Разные (одинаковый размер)</label>
+        </div>
+      </div>
+
+      <button id="applyLayout" class="btn primary">Применить</button>
+    </div>
+
+    <div class="global-controls secondary">
+      <label class="field url-field">
+        <span>Адрес или поиск для всех</span>
+        <input id="globalUrl" type="text" value="https://ya.ru/" spellcheck="false" placeholder="Ссылка или поисковый запрос (Enter)" />
+      </label>
+      <button id="applyAll" class="btn">Открыть во всех</button>
+      <button id="reloadAll" class="btn">Обновить все</button>
+      <button id="resetPanels" class="btn">Сбросить панели</button>
+      <button id="syncSelectAll" class="btn">Синхр.: все</button>
+      <button id="syncSelectNone" class="btn">Синхр.: никто</button>
+      <span id="saveHint" class="muted save-hint">Настройки сохраняются автоматически</span>
+    </div>
+
+    <div class="global-controls secondary quick-links">
+      <span class="muted quick-label">Быстрые ссылки:</span>
+      <div id="quickLinksList" class="quick-links-list"></div>
+      <div class="quick-add">
+        <input id="quickLinkNameInput" type="text" placeholder="Название" class="quick-add-input name" />
+        <input id="quickLinkUrlInput" type="text" placeholder="Ссылка или поиск" class="quick-add-input url" />
+        <button id="addQuickLinkBtn" class="btn tiny">+ Добавить</button>
+      </div>
+      <button id="prepareAccountsBtn" class="btn tiny primary">Подготовить экраны для аккаунтов</button>
+      <span class="muted quick-note">Каждый экран = отдельная сессия. Для входа в разные аккаунты заходите в каждом экране отдельно.</span>
+    </div>
+  </header>
+
+  <main id="grid" class="grid"></main>
+
+  <template id="panelTemplate">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <div class="panel-title">Экран <span class="panel-index"></span> <span class="panel-device-meta muted"></span></div>
+          <input class="panel-label-input" type="text" placeholder="Имя аккаунта (необязательно)" />
+        </div>
+        <div class="panel-actions">
+          <button class="btn tiny" data-action="back" title="Назад">←</button>
+          <button class="btn tiny" data-action="forward" title="Вперёд">→</button>
+          <button class="btn tiny" data-action="reload" title="Обновить">↻</button>
+          <button class="btn tiny" data-action="home" title="Домой">⌂</button>
+        </div>
+      </div>
+      <div class="panel-address">
+        <input class="url-input" type="text" spellcheck="false" placeholder="Введите ссылку или запрос..." />
+        <button class="btn tiny primary" data-action="go">Открыть</button>
+      </div>
+      <div class="panel-options">
+        <label class="panel-sync-label" title="Участвовать в синхронном управлении">
+          <input class="panel-sync-toggle" type="checkbox" checked />
+          <span>Синхронизировать этот экран</span>
+        </label>
+        <label class="panel-device-label" title="Профиль устройства (размер остаётся общий)">
+          <span>Профиль:</span>
+          <select class="panel-device-select">
+            <option value="">Профили загружаются…</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="phone-shell">
+        <div class="phone-statusbar">
+          <span class="phone-time">09:41</span>
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-status-icons" aria-hidden="true">
+            <span class="sig"></span><span class="wifi"></span><span class="bat"></span>
+          </div>
+        </div>
+        <div class="device-frame"></div>
+        <div class="phone-navbar">
+          <button class="phone-nav-btn" data-action="back" title="Назад">◀</button>
+          <button class="phone-nav-btn home" data-action="home" title="Домой"></button>
+          <button class="phone-nav-btn" data-action="reload" title="Обновить">↻</button>
+        </div>
+      </div>
+
+      <div class="panel-status">
+        <span class="status-text">Готово</span>
+      </div>
+    </section>
+  </template>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
